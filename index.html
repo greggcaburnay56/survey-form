@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Survey Form</title>
+  <style>
+     body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 70%;
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      color: #222;
+    }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .option-group {
+      margin: 6px 0 15px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Survey Form</h1>
+
+    <form id="surveyForm">
+      <label for="name">1. Name:</label>
+      <input type="text" id="name" name="name">
+
+      <label for="age">2. Age:</label>
+      <input type="number" id="age" name="age">
+
+      <label>3. Gender:</label>
+      <div class="option-group">
+        <input type="radio" name="gender" value="male"> Male <br>
+        <input type="radio" name="gender" value="female"> Female <br>
+        <input type="radio" name="gender" value="prefer-not"> Prefer not to say
+      </div>
+
+      <label for="occupation">4. Occupation:</label>
+      <input type="text" id="occupation" name="occupation">
+
+      <label>5. How often do you use the internet?</label>
+      <div class="option-group">
+        <input type="radio" name="internet" value="daily"> Daily <br>
+        <input type="radio" name="internet" value="weekly"> Several times a week <br>
+        <input type="radio" name="internet" value="occasional"> Occasionally <br>
+        <input type="radio" name="internet" value="rarely"> Rarely
+      </div>
+
+      <label>6. What device do you primarily use to go online?</label>
+      <div class="option-group">
+        <input type="radio" name="device" value="smartphone"> Smartphone <br>
+        <input type="radio" name="device" value="laptop"> Laptop <br>
+        <input type="radio" name="device" value="desktop"> Desktop Computer <br>
+        <input type="radio" name="device" value="tablet"> Tablet <br>
+        <input type="radio" name="device" value="other"> Other: <input type="text" name="device-other">
+      </div>
+
+      <label>7. Which social media platforms do you use the most?</label>
+      <div class="option-group">
+        <input type="checkbox" name="platform" value="facebook"> Facebook <br>
+        <input type="checkbox" name="platform" value="instagram"> Instagram <br>
+        <input type="checkbox" name="platform" value="tiktok"> TikTok <br>
+        <input type="checkbox" name="platform" value="twitter"> Twitter/X <br>
+        <input type="checkbox" name="platform" value="youtube"> YouTube <br>
+        <input type="checkbox" name="platform" value="others"> Others: <input type="text" name="platform-other">
+      </div>
+
+      <label>8. On a scale of 1–5, how satisfied are you with your current internet connection?</label>
+      <div class="option-group">
+        <input type="radio" name="satisfaction" value="1"> 1 <br>
+        <input type="radio" name="satisfaction" value="2"> 2 <br>
+        <input type="radio" name="satisfaction" value="3"> 3 <br>
+        <input type="radio" name="satisfaction" value="4"> 4 <br>
+        <input type="radio" name="satisfaction" value="5"> 5 <br>
+      </div>
+
+      <label>9. What is the biggest challenge you face when using technology?</label>
+      <div class="option-group">
+        <input type="radio" name="challenge" value="slow"> Slow internet <br>
+        <input type="radio" name="challenge" value="knowledge"> Lack of knowledge <br>
+        <input type="radio" name="challenge" value="expensive"> Expensive devices <br>
+        <input type="radio" name="challenge" value="privacy"> Privacy concerns <br>
+        <input type="radio" name="challenge" value="other"> Other: <input type="text" name="challenge-other">
+      </div>
+
+      <label for="improve">10. If you could improve one thing about technology today, what would it be?</label>
+      <textarea id="improve" name="improve"></textarea>
+
+      <label>11. Do you agree that technology has improved your daily life?</label>
+      <div class="option-group">
+        <input type="radio" name="agree" value="strongly-agree"> Strongly Agree <br>
+        <input type="radio" name="agree" value="agree"> Agree <br>
+        <input type="radio" name="agree" value="neutral"> Neutral <br>
+        <input type="radio" name="agree" value="disagree"> Disagree <br>
+        <input type="radio" name="agree" value="strongly-disagree"> Strongly Disagree
+      </div>
+
+      <label for="comments">12. Any additional comments or suggestions?</label>
+      <textarea id="comments" name="comments"></textarea>
+
+      <button id="saveBtn" type="submit">Save Data</button>
+    </form>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyC5F9dgwbEqmV88_hsSkWBfQpgtfWVmD915W_PRKPnCX-WFXYS67A0a1w1tXeOaxtn/exec"; // replace with your Apps Script Web App URL
+    const form = document.getElementById("surveyForm");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const payload = {};
+      formData.forEach((value, key) => {
+        payload[key] = value;
+      });
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.text())
+      .then(msg => {
+        alert("✅ " + msg);
+        form.reset();
+      })
+      .catch(err => console.error("Error:", err));
+    });
+  </script>
+</body>
+</html>
